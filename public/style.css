@@ -1,0 +1,106 @@
+:root {
+  --ground: #e6ecf5;
+  --sheet: #f6f8fc;
+  --ink: #14203a;
+  --soft: #51607d;
+  --line: #c6d0e0;
+  --alt: #3450cc; /* altcoins ahead */
+  --btc: #c96a08; /* Bitcoin ahead */
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+main { max-width: 1180px; margin: 0 auto; padding: 2rem 2rem 5rem; }
+
+.status { padding: 30vh 0; text-align: center; color: var(--soft); }
+.status button { margin-left: 0.5rem; }
+
+.brand { display: flex; justify-content: space-between; gap: 1rem; color: var(--soft); font-size: 0.95rem; }
+.brand b { color: var(--ink); font-weight: 600; }
+
+h1 {
+  max-width: 15ch;
+  margin: 3.5rem 0 1.25rem;
+  font-size: clamp(2.6rem, 7vw, 5.25rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+h2 { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.lede { max-width: 58ch; font-size: 1.2rem; }
+
+section { margin-top: 4.5rem; }
+.note { max-width: 65ch; margin-top: 0.4rem; color: var(--soft); }
+
+.swarm { margin-top: 2.5rem; }
+.sides { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; }
+.sides span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.sides i { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--btc); }
+.sides span + span i { background: var(--alt); }
+
+svg { display: block; width: 100%; overflow: visible; }
+svg text { font-family: inherit; fill: var(--soft); font-size: 13px; }
+.coin { cursor: default; }
+.coin text { fill: #fff; font-size: 10.5px; font-weight: 600; text-anchor: middle; }
+.coin circle { stroke: var(--ground); stroke-width: 2; }
+.coin:hover circle, .coin:focus circle { stroke: var(--ink); }
+.coin:focus { outline: none; }
+
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.5rem; }
+
+button {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+button:hover { border-color: var(--ink); }
+button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+:focus-visible { outline: 2px solid var(--alt); outline-offset: 2px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.6rem 0; text-align: left; border-bottom: 1px solid var(--line); }
+th { color: var(--soft); font-weight: 400; font-size: 0.95rem; }
+td.num, th.num { padding-left: 1rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td small { color: var(--soft); font-size: 0.95rem; margin-left: 0.4rem; }
+.bitcoin td { border-block: 2px solid var(--btc); font-weight: 600; }
+.more { margin-top: 1rem; }
+
+.columns { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; }
+dl { margin-top: 1rem; }
+dt { font-weight: 600; margin-top: 1rem; }
+dd { margin: 0; color: var(--soft); }
+
+#tip {
+  position: fixed;
+  z-index: 5;
+  max-width: 260px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  main { padding: 1.25rem 1.1rem 3rem; }
+  h1 { margin-top: 2.25rem; }
+  .lede { font-size: 1.075rem; }
+  .columns { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+  section { margin-top: 3.5rem; }
+  .sides { font-size: 0.95rem; }
+  td small { display: block; margin: 0; }
+  .price { display: none; }
+}
