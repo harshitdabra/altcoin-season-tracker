@@ -2,7 +2,7 @@
 
 Shows whether the market is in Bitcoin season or altcoin season: the share of the top 50 altcoins that beat Bitcoin over the previous 90 days.
 
-Static site, no API key and no backend. The browser reads rankings from CoinGecko's public API and daily closes from Binance's public market data, then computes the index in `public/data.js`. Results are cached for an hour in the browser.
+Static site in plain JavaScript and SVG, no API key and no backend. The browser reads rankings from CoinGecko's public API and daily closes from Binance's public market data, then computes the index in `public/data.js`. Results are cached for an hour in the browser.
 
 ## Run it
 
@@ -17,7 +17,7 @@ Open http://localhost:5000
 
 Push to GitHub. Vercel serves the `public` folder (see `vercel.json`). No environment variables needed.
 
-## Reading the gauge
+## Reading the index
 
 * 0 to 25: Strong Bitcoin Season
 * 25 to 50: Bitcoin Season
