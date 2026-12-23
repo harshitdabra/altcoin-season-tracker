@@ -7,7 +7,7 @@ const price = (n) => "$" + n.toLocaleString("en-US", n >= 1 ? { maximumFractionD
 const day = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 const season = (v) =>
-  v >= 75 ? "a strong altcoin season" : v >= 50 ? "altcoin season" : v >= 25 ? "Bitcoin season" : "a strong Bitcoin season";
+  v === 50 ? "an even split" : v >= 75 ? "a strong altcoin season" : v > 50 ? "altcoin season" : v >= 25 ? "Bitcoin season" : "a strong Bitcoin season";
 
 function showTip(html, x, y) {
   tip.innerHTML = html;
