@@ -170,10 +170,10 @@ function render({ history, rows, btcChange, overview, updatedAt }) {
       <div>
         <h2>How it is counted</h2>
         <dl>
-          <dt>Which coins</dt><dd>The top 50 by market cap that trade on Binance. Stablecoins, gold tokens and wrapped or staked copies are left out.</dd>
+          <dt>Which coins</dt><dd>The top 50 by market cap with a full price history. Stablecoins, gold tokens and wrapped or staked copies are left out.</dd>
           <dt>What counts as a win</dt><dd>A higher 90-day return than Bitcoin. Coins listed for less than 90 days wait until they qualify.</dd>
           <dt>What to watch for</dt><dd>Past readings use today's top 50. Coins that dropped out are missing, so older values may lean high.</dd>
-          <dt>Sources</dt><dd>Daily closes from Binance, rankings from CoinGecko.${overview ? ` Bitcoin holds ${overview.btc_dominance.toFixed(1)}% of a $${(overview.total_market_cap_usd / 1e12).toFixed(2)}T market.` : ""}</dd>
+          <dt>Data</dt><dd>Rankings <a href="https://www.coingecko.com" rel="noopener">provided by CoinGecko</a>.${overview ? ` Bitcoin holds ${overview.btc_dominance.toFixed(1)}% of a $${(overview.total_market_cap_usd / 1e12).toFixed(2)}T market.` : ""}</dd>
         </dl>
       </div>
     </section>`;

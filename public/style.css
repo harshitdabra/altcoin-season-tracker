@@ -104,3 +104,4 @@ dd { margin: 0; color: var(--soft); }
   td small { display: block; margin: 0; }
   .price { display: none; }
 }
+dd a { color: inherit; }

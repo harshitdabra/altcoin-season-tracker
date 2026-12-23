@@ -1,8 +1,6 @@
 /*
  * Data layer. No API key and no server: everything runs in the visitor's browser
- * against public endpoints.
- *   CoinGecko public API  rankings by market cap, global totals
- *   Binance market data   daily closes
+ * against public endpoints: rankings by market cap, then daily closes.
  *
  * Index = share of the top 50 altcoins that beat Bitcoin over the previous 90 days.
  */
